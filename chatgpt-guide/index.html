@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챗GPT에 내 가게가 나오게 하는 4단계 | 씨클로</title>
+<meta name="description" content="2026년 11월 기준, 챗GPT에 사업체 정보를 넣는 Business Hub 사용법과 실제로 답변에 인용되게 만드는 홈페이지 준비 4단계. 확인 가능한 사실만 담았습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--
+  씨클로 · 챗GPT 사업체 등록 가이드 (2026-11-29 기준 확인)
+  워드프레스에 올리는 방법:
+  아래 <style> … </style> 전체와 <div class="cg"> … </div> 전체를
+  '사용자 정의 HTML' 블록이나 빈 페이지 템플릿에 그대로 붙여넣으면 됩니다.
+  자바스크립트는 한 줄도 쓰지 않았습니다. (FAQ는 <details> 태그)
+-->
+<style>
+/* ===== 씨클로 가이드 · 범위 한정 스타일 ===== */
+.cg{
+  --ink:#111e6c;
+  --ink-deep:#0a1452;
+  --paper:#f4f1ea;
+  --paper-2:#fbf9f4;
+  --card:#ffffff;
+  --line:#e2dbcc;
+  --line-soft:#ece7db;
+  --text:#23232a;
+  --muted:#6c6b74;
+  --accent:#ffd83d;
+  --accent-deep:#f2c200;
+  --code-bg:#0e1733;
+  --code-text:#e7ecff;
+  --radius:14px;
+  --maxw:1080px;
+
+  margin:0;
+  background:var(--paper);
+  color:var(--text);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  letter-spacing:-0.005em;
+  -webkit-text-size-adjust:100%;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.cg *{box-sizing:border-box;}
+.cg img{max-width:100%;height:auto;display:block;}
+.cg a{color:var(--ink);text-underline-offset:3px;}
+.cg a:hover{color:var(--ink-deep);}
+.cg p{margin:0 0 1em;}
+.cg h1,.cg h2,.cg h3,.cg h4{margin:0;font-weight:800;color:var(--ink);letter-spacing:-0.035em;line-height:1.25;}
+.cg ul,.cg ol{margin:0 0 1em;padding-left:1.15em;}
+.cg li{margin:0 0 .45em;}
+.cg strong{font-weight:700;color:#15151b;}
+.cg code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#fff;border:1px solid var(--line-soft);border-radius:5px;padding:1px 6px;color:#1d2a6b;}
+.cg small{font-size:.82em;}
+.cg hr{border:0;border-top:1px solid var(--line);margin:0;}
+
+.cg-shell{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4.5vw,48px);}
+
+/* 상단 띠 */
+.cg-top{border-bottom:1px solid var(--line);background:var(--paper);}
+.cg-top-in{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;padding:16px clamp(18px,4.5vw,48px);font-size:13px;color:var(--muted);flex-wrap:wrap;}
+.cg-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;font-size:15px;min-width:0;}
+.cg-brand-sub{font-weight:700;color:var(--ink);}
+.cg-brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;}
+.cg-top-meta{display:flex;align-items:center;gap:12px;min-width:0;white-space:nowrap;}
+
+/* 히어로 */
+.cg-hero{padding:clamp(38px,7vw,84px) 0 clamp(30px,5vw,56px);}
+.cg-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--accent);padding:6px 11px;border-radius:999px;margin-bottom:22px;}
+.cg-hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.78fr);gap:clamp(24px,4vw,56px);align-items:start;}
+.cg-h1{font-size:clamp(2.05rem,5.4vw,3.55rem);line-height:1.14;letter-spacing:-0.045em;}
+.cg-h1 .hl{position:relative;display:inline-block;white-space:nowrap;padding:0 .05em;}
+.cg-h1 .hl-bg{position:absolute;left:0;right:0;bottom:.32em;height:.40em;background:var(--accent);border-radius:2px;}
+.cg-h1 .hl-t{position:relative;z-index:1;}
+.cg-lead{margin-top:22px;font-size:clamp(1rem,2.1vw,1.13rem);line-height:1.8;color:#3a3a44;max-width:36em;}
+.cg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+.cg-chip{font-size:12.5px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;}
+
+/* 요약 카드 */
+.cg-sum{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,28px);box-shadow:0 1px 0 rgba(17,30,108,.04),0 18px 40px -30px rgba(17,30,108,.35);}
+.cg-sum-t{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.cg-sum ol{list-style:none;margin:0;padding:0;counter-reset:s;}
+.cg-sum li{counter-increment:s;position:relative;padding-left:34px;margin:0 0 14px;font-size:15.5px;line-height:1.65;}
+.cg-sum li:last-child{margin-bottom:0;}
+.cg-sum li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font-size:12px;font-weight:800;color:var(--ink);background:var(--accent);border-radius:5px;padding:1px 6px;font-variant-numeric:tabular-nums;}
+
+/* 고지 띠 */
+.cg-note-band{margin-top:clamp(26px,4vw,40px);background:var(--ink);color:#e9ecff;border-radius:var(--radius);padding:clamp(20px,3vw,28px) clamp(20px,3.4vw,34px);display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,26px);align-items:start;}
+.cg-note-band b{color:var(--accent);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+.cg-note-band p{margin:0;font-size:15.5px;line-height:1.75;color:#dfe3ff;}
+.cg-note-icon{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,216,61,.55);display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:18px;line-height:1;}
+
+/* 목차 */
+.cg-toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,3vw,26px) 0;margin-top:clamp(30px,5vw,52px);}
+.cg-toc-in{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;}
+.cg-toc-l{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px;}
+.cg-toc a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;transition:background .15s ease,border-color .15s ease;}
+.cg-toc a:hover{background:var(--accent);border-color:var(--accent);}
+
+/* 스텝 */
+.cg-steps{padding:clamp(34px,5vw,60px) 0 0;}
+.cg-step{position:relative;padding:clamp(30px,5vw,54px) 0;border-top:1px solid var(--line);scroll-margin-top:20px;}
+.cg-step:first-child{border-top:0;padding-top:0;}
+.cg-step-grid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;}
+.cg-step-no{position:relative;font-size:clamp(2.3rem,4.6vw,3.15rem);font-weight:800;line-height:1;color:#c9c3b2;letter-spacing:-0.05em;font-variant-numeric:tabular-nums;}
+.cg-step-time{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--ink);background:var(--accent);border-radius:6px;padding:3px 8px;width:max-content;letter-spacing:0;}
+.cg-kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.cg-h2{font-size:clamp(1.42rem,3.4vw,2.05rem);letter-spacing:-0.04em;}
+.cg-step-lead{margin-top:14px;font-size:clamp(.98rem,1.8vw,1.06rem);line-height:1.8;color:#383842;max-width:40em;}
+.cg-h3{font-size:clamp(1.02rem,2.2vw,1.15rem);margin:30px 0 10px;letter-spacing:-0.025em;}
+.cg-h3 span{color:var(--muted);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums;}
+
+/* 할 일 체크리스트 */
+.cg-tasks{list-style:none;padding:0;margin:18px 0 0;}
+.cg-tasks li{position:relative;padding-left:34px;margin:0 0 12px;font-size:16px;line-height:1.7;}
+.cg-tasks li::before{content:"";position:absolute;left:0;top:.3em;width:19px;height:19px;border:1.5px solid #9aa0bf;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 3px var(--paper);}
+
+/* 코드 */
+.cg-code{position:relative;background:var(--code-bg);border-radius:12px;padding:18px 18px 16px;margin:16px 0 10px;overflow:hidden;}
+.cg-code-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.cg-code pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;line-height:1.7;color:var(--code-text);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;tab-size:2;}
+.cg-code pre .c{color:#8da2e8;}
+.cg-code-cap{font-size:12.5px;color:var(--muted);margin:0 0 4px;}
+
+/* 주의 박스 */
+.cg-callout{border-left:3px solid var(--accent);background:var(--paper-2);border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.7;color:#3d3d47;}
+.cg-callout b{color:var(--ink);}
+.cg-callout--limit{background:#fff8f2;border-color:#f0dcc6;border-left-color:#e07a2f;}
+.cg-callout--limit b{color:#8a3f0d;}
+.cg-callout-h{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:var(--ink);}
+.cg-callout--limit .cg-callout-h{color:#8a3f0d;}
+.cg-callout ul{margin:.4em 0 0;padding-left:1.1em;}
+.cg-callout li{font-size:14.5px;margin-bottom:7px;}
+
+/* 정보 카드 (표준 표기) */
+.cg-spec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 20px;margin:16px 0;overflow:hidden;}
+.cg-spec-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:15px;}
+.cg-spec-row:last-child{border-bottom:0;}
+.cg-spec-k{color:var(--muted);font-weight:700;font-size:13.5px;}
+.cg-spec-v{color:#22222a;}
+.cg-spec-tag{font-size:11.5px;font-weight:700;color:var(--ink);background:#eef0ff;border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:2px;}
+
+/* Before / After */
+.cg-ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.cg-ba-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14.5px;line-height:1.7;}
+.cg-ba-t{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--muted);}
+.cg-ba-card--bad{background:#fbfbfb;}
+.cg-ba-card--bad .cg-ba-t{color:#a24b2a;}
+.cg-ba-card--good{border-color:#cfe3c8;background:#f7fbf4;}
+.cg-ba-card--good .cg-ba-t{color:#2f6b2a;}
+.cg-ba-q{display:block;font-weight:800;color:var(--ink);font-size:15px;margin-bottom:6px;letter-spacing:-0.02em;}
+
+/* 기록 표 */
+.cg-table-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0;}
+.cg-table{width:100%;border-collapse:collapse;font-size:14px;}
+.cg-table th,.cg-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.cg-table th{background:#f7f5ef;font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:800;}
+.cg-table td{color:#33333c;}
+.cg-table tr:last-child td{border-bottom:0;}
+.cg-table .cg-dash{color:#b9b6ac;}
+
+/* 막히는 지점 */
+.cg-blockers{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(38px,6vw,66px) 0;margin-top:clamp(30px,5vw,52px);}
+.cg-block-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;}
+.cg-block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14.5px;line-height:1.7;}
+.cg-block-n{font-size:12px;font-weight:800;color:var(--ink);background:var(--accent);border-radius:5px;padding:2px 8px;display:inline-block;margin-bottom:10px;font-variant-numeric:tabular-nums;}
+.cg-block b{display:block;font-size:16px;color:var(--ink);letter-spacing:-0.025em;margin-bottom:6px;}
+
+/* CTA */
+.cg-cta{margin-top:clamp(30px,5vw,44px);background:var(--ink);color:#fff;border-radius:18px;padding:clamp(26px,4.4vw,48px);position:relative;overflow:hidden;}
+.cg-cta::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,61,.22),transparent 68%);pointer-events:none;}
+.cg-cta-k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.cg-cta h2{color:#fff;font-size:clamp(1.35rem,3.2vw,1.9rem);letter-spacing:-0.035em;}
+.cg-cta p{color:#d9deff;font-size:15.5px;line-height:1.8;margin:14px 0 0;max-width:38em;}
+.cg-cta-list{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;}
+.cg-cta-list li{position:relative;padding-left:20px;font-size:14.5px;color:#e7eaff;margin:0;}
+.cg-cta-list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent);}
+.cg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+.cg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:15.5px;padding:14px 22px;border-radius:10px;border:1.5px solid transparent;transition:transform .12s ease,background .15s ease;line-height:1.3;}
+.cg-btn:hover{transform:translateY(-1px);}
+.cg a.cg-btn--primary{background:var(--accent);color:#151515;border-color:var(--accent);}
+.cg a.cg-btn--primary:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#111;}
+.cg a.cg-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.42);}
+.cg a.cg-btn--ghost:hover{background:rgba(255,255,255,.08);color:#fff;}
+.cg-btn span{font-weight:600;opacity:.72;font-size:13px;}
+.cg-cta-foot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;line-height:1.75;color:#b9c1f2;}
+.cg-cta-foot b{color:#fff;}
+
+/* 사례 */
+.cg-proof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px;}
+.cg-proof-n{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;color:var(--ink);letter-spacing:-0.04em;line-height:1;}
+.cg-proof-n small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin-top:6px;text-transform:uppercase;}
+.cg-proof p{margin:0;font-size:14.5px;line-height:1.7;color:#3a3a44;}
+
+/* FAQ */
+.cg-faq{padding:clamp(38px,6vw,64px) 0 0;}
+.cg-faq-list{margin-top:22px;border-top:1px solid var(--line);}
+.cg-faq details{border-bottom:1px solid var(--line);}
+.cg-faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700;font-size:16px;color:var(--ink);letter-spacing:-0.02em;line-height:1.55;}
+.cg-faq summary::-webkit-details-marker{display:none;}
+.cg-faq summary::after{content:"+";flex:0 0 auto;font-size:20px;font-weight:600;color:var(--ink);line-height:1.1;margin-top:1px;transition:transform .15s ease;}
+.cg-faq details[open] summary::after{content:"–";}
+.cg-faq-a{padding:0 0 20px;font-size:15px;line-height:1.8;color:#3a3a44;max-width:46em;}
+.cg-faq-a p:last-child{margin-bottom:0;}
+
+/* 출처 */
+.cg-src{padding:clamp(32px,5vw,52px) 0 0;}
+.cg-src-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,26px);}
+.cg-src h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.cg-src ol{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.7;color:#40404a;}
+.cg-src li{margin-bottom:8px;}
+.cg-src a{word-break:break-all;}
+.cg-src .d{color:var(--muted);font-size:12.5px;}
+
+/* 푸터 */
+.cg-foot{margin-top:clamp(36px,6vw,64px);border-top:1px solid var(--line);padding:26px 0 44px;font-size:13px;color:var(--muted);}
+.cg-foot-in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;}
+.cg-foot b{color:var(--ink);font-size:14px;letter-spacing:-0.01em;}
+.cg-foot a{color:var(--ink);text-decoration:none;font-weight:600;}
+
+/* 반응형 */
+@media (max-width:900px){
+  .cg-hero-grid{grid-template-columns:1fr;}
+  .cg-sum{order:2;}
+  .cg-block-grid{grid-template-columns:1fr;}
+  .cg-ba{grid-template-columns:1fr;}
+}
+@media (max-width:700px){
+  .cg{font-size:16.5px;line-height:1.72;}
+  .cg-top-in{font-size:11.5px;gap:4px 10px;padding:13px 18px;flex-wrap:nowrap;}
+  .cg-brand{font-size:14.5px;gap:7px;flex:1 1 auto;}
+  .cg-brand-sub{display:none;}
+  .cg-top-meta{gap:8px;flex:0 0 auto;}
+  .cg-top-free{display:none;}
+  .cg-step-grid{grid-template-columns:1fr;gap:12px;}
+  .cg-step-tagrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .cg-step-no{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;font-weight:800;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;line-height:1.5;}
+  .cg-step-time{margin-top:0;font-size:11px;padding:2px 7px;letter-spacing:0;}
+  .cg-note-band{grid-template-columns:1fr;}
+  .cg-note-icon{display:none;}
+  .cg-cta-list{grid-template-columns:1fr;}
+  .cg-btns{flex-direction:column;}
+  .cg-btn{width:100%;}
+  .cg-spec-row{grid-template-columns:1fr;gap:2px;padding:10px 0;}
+  .cg-spec-k{font-size:12.5px;}
+  .cg-proof{grid-template-columns:1fr;gap:10px;}
+  .cg-tasks li{font-size:15.5px;}
+  .cg-table{font-size:13px;}
+  .cg-table th,.cg-table td{padding:9px 8px;}
+  .cg-code{padding:16px 14px;}
+  .cg-code pre{font-size:12px;}
+}
+@media (max-width:420px){
+  .cg-h1{font-size:1.95rem;}
+  .cg-toc a{font-size:13px;padding:5px 10px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .cg *{transition:none !important;}
+}
+@media print{
+  .cg{background:#fff;}
+  .cg-toc,.cg-btns{display:none;}
+  .cg-cta{background:#fff;color:#000;border:1px solid #ccc;}
+  .cg-cta h2,.cg-cta p,.cg-cta-list li{color:#000;}
+}
+</style>
+</head>
+<body class="cg">
+
+<header class="cg-top">
+  <div class="cg-shell cg-top-in">
+    <div class="cg-brand"><span class="cg-brand-dot" aria-hidden="true"></span>씨클로<span class="cg-brand-sub"> · 검색과 AI가 읽는 홈페이지</span></div>
+    <div class="cg-top-meta">
+      <span class="cg-top-free">무료 가이드</span>
+      <span class="cg-top-date">2026.11.29 기준 확인</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="cg-hero">
+  <div class="cg-shell">
+    <div class="cg-hero-grid">
+      <div>
+        <span class="cg-eyebrow">ChatGPT Business Guide · 2026</span>
+        <h1 class="cg-h1">챗GPT에 내 가게가<br><span class="hl"><span class="hl-bg" aria-hidden="true"></span><span class="hl-t">나오게</span></span> 하는 4단계</h1>
+        <p class="cg-lead">2026년 11월 10일, OpenAI가 사업체가 직접 정보를 넣는 ‘Businesses in ChatGPT’를 열었습니다. 하지만 등록 버튼만 눌러서는 답변에 뜨지 않습니다. 답변에 인용되는지는 <strong>홈페이지가 AI에게 어떻게 보이는지</strong>로 갈립니다. 오늘 90분이면 되는 순서로 정리했습니다.</p>
+        <div class="cg-chips">
+          <span class="cg-chip">등록 비용 0원</span>
+          <span class="cg-chip">4단계 · 약 90분</span>
+          <span class="cg-chip">치과·병원·식당·학원·법무</span>
+          <span class="cg-chip">확인 가능한 사실만</span>
+        </div>
+      </div>
+
+      <aside class="cg-sum" aria-label="세 줄 요약">
+        <div class="cg-sum-t">먼저, 세 줄</div>
+        <ol>
+          <li>챗GPT는 이제 <strong>Business Hub</strong>에서 사업체 정보를 직접 받습니다. 한국 기업도 일부 열렸습니다.</li>
+          <li>다만 <strong>동네 매장·음식점의 소유권 청구는 아직 미국 리스팅만</strong> 됩니다. 병원·식당은 여기서 막힙니다.</li>
+          <li>그래서 순서는 ‘청구’가 아니라 <strong>‘읽히게 만들기’</strong>입니다. 1·3단계가 실제 승부처입니다.</li>
+        </ol>
+      </aside>
+    </div>
+
+    <div class="cg-note-band">
+      <div class="cg-note-icon" aria-hidden="true">!</div>
+      <div>
+        <b>솔직하게 말하면</b>
+        <p>이 글은 “등록하면 1번”을 약속하지 않습니다. OpenAI도 <strong>청구가 상위 노출이나 매출을 보장하지 않는다</strong>고 명시합니다. 대신 무엇이 실제로 답변에 영향을 주는지, 오늘 직접 확인할 수 있는 것만 적었습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="cg-toc" aria-label="목차">
+  <div class="cg-shell cg-toc-in">
+    <span class="cg-toc-l">순서</span>
+    <a href="#step1">01 로봇 허용</a>
+    <a href="#step2">02 Business Hub</a>
+    <a href="#step3">03 홈페이지 재료</a>
+    <a href="#step4">04 직접 측정</a>
+    <a href="#blockers">막히는 지점</a>
+    <a href="#faq">자주 묻는 질문</a>
+  </div>
+</nav>
+
+<div class="cg-steps">
+  <div class="cg-shell">
+
+    <!-- STEP 1 -->
+    <section class="cg-step" id="step1">
+      <div class="cg-step-grid">
+        <div class="cg-step-tagrow">
+          <div class="cg-step-no">01</div>
+          <span class="cg-step-time">3분</span>
+        </div>
+        <div>
+          <div class="cg-kicker">Check 01 · Robots</div>
+          <h2 class="cg-h2">챗GPT 검색 로봇에게 문을 열어준다</h2>
+          <p class="cg-step-lead">챗GPT 검색 답변에는 <strong>OAI-SearchBot</strong>이 수집한 문서가 재료로 쓰입니다. 이 로봇을 robots.txt에서 막아두면 그 사이트는 검색 답변에서 빠집니다. OpenAI 문서의 표현으로는 “검색 답변에 표시되지 않고, 이동 링크로만 남을 수 있다”입니다.</p>
+
+          <ul class="cg-tasks">
+            <li>주소창에 <strong>내도메인/robots.txt</strong>를 입력한다. (예: <code>oo치과.kr/robots.txt</code>)</li>
+            <li><strong>User-agent: OAI-SearchBot</strong> 아래에 <strong>Disallow: /</strong>가 있으면 그 줄을 지운다. 다른 봇 설정은 건드리지 않는다.</li>
+            <li>Cloudflare를 쓴다면 <strong>Security → Settings → AI Crawler and Agent access policies</strong>에서 <strong>Search</strong>가 Allow인지 확인한다.</li>
+            <li>호스팅·보안 플러그인의 ‘해외 IP 차단’, ‘봇 차단’, ‘Bad Bot Blocker’ 설정을 확인한다.</li>
+          </ul>
+
+          <div class="cg-code">
+            <span class="cg-code-tag">robots.txt 예시</span>
+            <pre><span class="c"># 검색에는 보이고, 학습에는 쓰이지 않게</span>
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://내도메인/sitemap.xml</pre>
+          </div>
+          <p class="cg-code-cap">네이버 검색로봇은 Yeti입니다. 챗GPT와 별개로 같이 열어두세요.</p>
+
+          <div class="cg-callout">
+            <b>GPTBot을 막아도 챗GPT 검색에서 빠지지 않습니다.</b> 학습용 GPTBot과 검색용 OAI-SearchBot은 서로 영향을 주지 않습니다. 반대로 OAI-SearchBot을 막으면 답변에서 빠집니다. robots.txt를 고쳐도 검색에 반영되기까지 약 24시간이 걸립니다.
+          </div>
+          <div class="cg-callout cg-callout--limit">
+            <b>robots.txt만 봐서는 알 수 없는 차단이 있습니다.</b> Cloudflare·보안 플러그인이 로봇을 403으로 돌려보내는 경우입니다. robots는 열려 있는데도 서버가 막으면 AI는 아무것도 읽지 못합니다. Cloudflare의 ‘Training’ 차단은 검색과 학습을 겸하는 봇까지 막을 수 있으니, 검색까지 끊으려는 게 아니라면 <strong>Search는 Allow, Training은 Disallow</strong> 쪽이 안전합니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="cg-step" id="step2">
+      <div class="cg-step-grid">
+        <div class="cg-step-tagrow">
+          <div class="cg-step-no">02</div>
+          <span class="cg-step-time">10분</span>
+        </div>
+        <div>
+          <div class="cg-kicker">Check 02 · Business Hub</div>
+          <h2 class="cg-h2">챗GPT 안에서 우리 가게를 찾고, 되면 청구한다</h2>
+          <p class="cg-step-lead">챗GPT에 로그인하고 사이드바의 <strong>비즈니스(Business)</strong>를 열면 <a href="https://chatgpt.com/business-hub/" rel="noopener">Business Hub</a>가 나옵니다. 상호를 검색하면 챗GPT가 이미 알고 있는 사업체가 주소와 함께 뜹니다. 한국 가게도 상당수 들어와 있습니다. 소유권이 확인되면 이름·주소·시간·소개·링크를 직접 고칠 수 있고, 인용·클릭 같은 지표도 볼 수 있습니다.</p>
+
+          <ul class="cg-tasks">
+            <li>챗GPT 로그인 → 사이드바 <strong>Business</strong> → 내 상호 검색.</li>
+            <li>내 가게가 뜨면 이름·주소가 실제와 같은지 확인한다. 같은 브랜드가 한글·영문으로 섞여 있기도 하다.</li>
+            <li>‘소유권 청구(Claim)’가 보이면 진행한다. 인증은 <strong>전화 / 업무 메일 / 도메인 DNS TXT / Shopify</strong> 중 되는 것 하나.</li>
+            <li>청구 승인 뒤 <strong>Persona 신원 확인</strong>까지 마쳐야 수정과 지표 열람이 열린다. 신분증과 사업자 정보를 준비한다.</li>
+          </ul>
+
+          <div class="cg-callout cg-callout--limit">
+            <span class="cg-callout-h">지금 안 되는 것 · 2026년 11월 29일 기준</span>
+            <ul>
+              <li><strong>동네 매장·음식점의 소유권 청구는 미국에 이미 등록된 리스팅만</strong> 가능합니다. 한국 치과·식당은 청구 버튼이 없을 가능성이 큽니다.</li>
+              <li>미국 밖 전자상거래·온라인 서비스는 11월 19일 업데이트로 청구와 에이전트 게시가 열렸다고 공지됐습니다. 다만 인증 양식이 <strong>미국 EIN·미국 주소</strong>를 요구한 사례가 있어, 해외 사업자는 중간에 막힐 수 있습니다.</li>
+              <li><strong>Business Agent는 미국 이커머스·온라인 서비스 중심</strong>입니다. 병·의원은 현재 대상이 아닙니다.</li>
+              <li>청구해도 <strong>상위 노출은 보장되지 않습니다.</strong> OpenAI가 직접 그렇게 밝힙니다.</li>
+            </ul>
+          </div>
+
+          <p>청구가 막혔다고 끝이 아닙니다. 챗GPT는 청구 여부와 상관없이 이미 알고 있는 정보로 답합니다. 그 정보의 원천이 결국 <strong>내 홈페이지</strong>입니다. 그래서 다음 단계가 본론입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="cg-step" id="step3">
+      <div class="cg-step-grid">
+        <div class="cg-step-tagrow">
+          <div class="cg-step-no">03</div>
+          <span class="cg-step-time">60~90분</span>
+        </div>
+        <div>
+          <div class="cg-kicker">Check 03 · Content &amp; Schema</div>
+          <h2 class="cg-h2">AI가 읽고 인용할 재료를 홈페이지에 심는다</h2>
+          <p class="cg-step-lead">챗GPT의 자체 인덱스는 페이지 <strong>제목(H1)과 그 주변 텍스트</strong>를 잘라 스니펫으로 씁니다. 이 인덱스에서는 메타 설명이 쓰이지 않습니다(2026년 8월 업계 분석). 즉 ‘제목 + 첫 문단’이 곧 인용문입니다. 여기에 정보 일치와 구조화 데이터를 더합니다.</p>
+
+          <h3 class="cg-h3"><span>3-1</span>정보를 한 벌로 통일한다</h3>
+          <p>상호·도로명주소·전화·진료시간·휴무·주차를 한 번 정하고, <strong>네이버 플레이스, Google 비즈니스 프로필, Bing Places, 홈페이지</strong>에 같은 문자열로 넣습니다. AI는 여러 출처를 합쳐 답하기 때문에, 값이 다르면 잘못 소개되거나 같은 가게로 묶이지 않습니다.</p>
+
+          <div class="cg-spec" aria-label="표준 표기 예시">
+            <div class="cg-spec-row"><div class="cg-spec-k">상호</div><div class="cg-spec-v">등촌동 OO치과의원 <span class="cg-spec-tag">사업자등록증 기준</span></div></div>
+            <div class="cg-spec-row"><div class="cg-spec-k">주소</div><div class="cg-spec-v">서울 강서구 등촌로 00, 3층</div></div>
+            <div class="cg-spec-row"><div class="cg-spec-k">전화</div><div class="cg-spec-v">02-0000-0000</div></div>
+            <div class="cg-spec-row"><div class="cg-spec-k">진료시간</div><div class="cg-spec-v">월·수·금 09:30–19:00 / 화·목 09:30–21:00 / 토 09:00–14:00 / 일·공휴일 휴진</div></div>
+            <div class="cg-spec-row"><div class="cg-spec-k">주차</div><div class="cg-spec-v">건물 뒤 3대</div></div>
+          </div>
+          <p class="cg-code-cap">예시는 익명입니다. 이 5줄을 먼저 확정해 두면 나머지 작업이 전부 쉬워집니다.</p>
+
+          <h3 class="cg-h3"><span>3-2</span>질문형 소제목 + 첫 문장에 답</h3>
+          <p>고객이 실제로 묻는 말을 소제목으로 쓰고, 바로 아래 첫 문장에 답을 둡니다. AI는 글 전체가 아니라 <strong>질문 하나에 답하는 문단 하나</strong>를 떼어 씁니다.</p>
+
+          <div class="cg-ba">
+            <div class="cg-ba-card cg-ba-card--bad">
+              <div class="cg-ba-t">고치기 전</div>
+              <strong>임플란트 안내</strong><br>
+              저희 OO치과는 최신 장비와 숙련된 의료진으로 편안한 진료를 약속드립니다. 자세한 사항은 전화 문의 바랍니다.
+            </div>
+            <div class="cg-ba-card cg-ba-card--good">
+              <div class="cg-ba-t">고친 뒤</div>
+              <span class="cg-ba-q">임플란트 후 붓기는 언제까지 가나요?</span>
+              보통 수술 2~3일째 가장 붓고, 일주일 안에 가라앉습니다. 붓기가 오래가거나 통증이 심하면 치료받은 치과에 확인하세요.
+            </div>
+          </div>
+
+          <h3 class="cg-h3"><span>3-3</span>구조화 데이터(JSON-LD)를 넣는다</h3>
+          <p>페이지 머리나 본문 아래에 아래 코드를 붙입니다. 치과는 <strong>Dentist</strong>, 일반 매장은 <strong>LocalBusiness</strong>, 병원은 <strong>MedicalClinic</strong>을 씁니다. 값은 반드시 실제 정보와 같아야 합니다.</p>
+
+          <div class="cg-code">
+            <span class="cg-code-tag">JSON-LD · 치과 예시</span>
+            <pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "등촌동 OO치과의원",
+  "url": "https://example-clinic.kr/",
+  "telephone": "+82-2-0000-0000",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "등촌로 00, 3층",
+    "addressLocality": "서울 강서구",
+    "postalCode": "07500",
+    "addressCountry": "KR"
+  },
+  "geo": { "@type": "GeoCoordinates",
+           "latitude": 37.52, "longitude": 126.86 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Wednesday","Friday"],
+      "opens": "09:30", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday","Thursday"],
+      "opens": "09:30", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00", "closes": "14:00" }
+  ],
+  "sameAs": [
+    "https://map.naver.com/",
+    "https://maps.google.com/"
+  ]
+}
+&lt;/script&gt;</pre>
+          </div>
+          <p class="cg-code-cap">검증은 Google 리치 결과 테스트 또는 schema.org 검증기에서. 오류가 있어도 페이지는 뜨지만, 기계가 읽지 못하면 넣은 의미가 없습니다.</p>
+
+          <div class="cg-callout">
+            <b>의료광고 규정을 먼저 확인하세요.</b> 효과 보장, 치료 전후 사진, 환자 후기 문구는 넣지 않습니다(의료법 제56조). 구조화 데이터에도 사실만 적습니다. 규정을 피하려고 정보를 빼면 AI도 답할 게 없어지니, 사실을 <strong>정확하게</strong> 쓰는 쪽이 결국 유리합니다.
+          </div>
+
+          <h3 class="cg-h3"><span>3-4</span>한국 손님은 네이버에서도 묻는다</h3>
+          <p>네이버 AI 브리핑도 <strong>네이버가 수집한 웹문서</strong>에서 출처를 고릅니다. 수집되지 않은 페이지는 후보에도 못 듭니다. 네이버 서치어드바이저에 사이트를 등록하고 사이트맵을 제출하고, robots.txt에서 Yeti를 막지 않았는지, noindex가 붙어 있지 않은지 확인하세요. ‘llms.txt를 만들면 유리하다’는 말은 2026년 11월 현재 OpenAI·네이버 어느 공식 문서에도 없습니다. 우선순위가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="cg-step" id="step4">
+      <div class="cg-step-grid">
+        <div class="cg-step-tagrow">
+          <div class="cg-step-no">04</div>
+          <span class="cg-step-time">10분 · 2주마다</span>
+        </div>
+        <div>
+          <div class="cg-kicker">Check 04 · Measure</div>
+          <h2 class="cg-h2">“나와?”를 추측하지 말고 기록한다</h2>
+          <p class="cg-step-lead">AI 답변은 같은 질문에도 매번 달라집니다. 모드(Instant/Think)와 개인화에 따라서도 다릅니다. 그래서 한 번 물어보고 판단하는 건 의미가 없고, <strong>같은 질문을 같은 조건으로 2주마다</strong> 돌려 기록하는 것이 유일하게 비교 가능한 방법입니다.</p>
+
+          <ul class="cg-tasks">
+            <li>고객이 물을 질문 <strong>5개</strong>를 정한다. 업종+지역, 증상·상황, 가격, 비교, 야간·주말.</li>
+            <li>예: “등촌동 매복 사랑니 빼는 치과 어디가 좋아?” / “일산에서 야간 진료하는 치과 있어?”</li>
+            <li>로그아웃 상태에서 확인한다. ① 우리 이름이 나오나 ② 출처 링크가 내 사이트인가 ③ 경쟁사·블로그가 대신 인용되나.</li>
+            <li>서버 접속 로그에서 <strong>OAI-SearchBot</strong> 방문을 확인한다. 없으면 1단계가 안 열린 것이다.</li>
+          </ul>
+
+          <div class="cg-table-wrap">
+            <table class="cg-table">
+              <thead>
+                <tr><th>날짜</th><th>질문</th><th>노출</th><th>출처</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>11.29</td><td>등촌동 매복 사랑니 치과</td><td>이름 O</td><td>내 사이트</td></tr>
+                <tr><td class="cg-dash">—</td><td class="cg-dash">—</td><td class="cg-dash">—</td><td class="cg-dash">—</td></tr>
+                <tr><td class="cg-dash">—</td><td class="cg-dash">—</td><td class="cg-dash">—</td><td class="cg-dash">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cg-code-cap">이 표를 4주만 채우면 “무엇을 고쳐야 하는지”가 감이 아니라 기록으로 남습니다.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- 막히는 지점 + CTA -->
+<section class="cg-blockers" id="blockers">
+  <div class="cg-shell">
+    <div class="cg-kicker">Where it breaks</div>
+    <h2 class="cg-h2">1·3단계에서 막히는 세 가지</h2>
+    <p class="cg-step-lead">네 단계 중 셋은 대표님이 직접 하실 수 있습니다. 문제는 <strong>“하고 있는데 왜 안 되지”</strong>가 되는 세 경우입니다. 셋 다 홈페이지 소스를 봐야 알 수 있습니다.</p>
+
+    <div class="cg-block-grid">
+      <div class="cg-block">
+        <span class="cg-block-n">01</span>
+        <b>robots는 열려 있는데 403</b>
+        Cloudflare·보안 플러그인·호스팅 방화벽이 봇을 막습니다. robots.txt만 확인하면 “열려 있다”고 나와서 원인을 못 찾습니다.
+      </div>
+      <div class="cg-block">
+        <span class="cg-block-n">02</span>
+        <b>홈페이지에 글이 없다</b>
+        메뉴·진료시간·소개가 전부 이미지나 슬라이더 안에 있으면 AI는 읽을 게 없습니다. 예쁜데 인용되지 않는 대표적인 이유입니다.
+      </div>
+      <div class="cg-block">
+        <span class="cg-block-n">03</span>
+        <b>정보가 페이지마다 다르다</b>
+        주소·시간이 옛날 값으로 남아 있고, 구조화 데이터가 없습니다. 여러 출처를 합치는 AI가 가장 싫어하는 상태입니다.
+      </div>
+    </div>
+
+    <div class="cg-cta">
+      <div class="cg-cta-k">Free Check · 무료</div>
+      <h2>주소 하나만 주세요. 하루 안에 고칠 순서로 답합니다.</h2>
+      <p>홈페이지와 검색·AI 항목 <strong>10개, 세부 50개</strong>를 채점해 ‘무엇부터 고칠지’ 순서대로 보내드립니다. 누가 재도 같은 점수가 나오도록 규칙으로 채점합니다.</p>
+      <ul class="cg-cta-list">
+        <li>검색 점수와 AI 점수를 따로</li>
+        <li>먼저 손댈 곳 순서대로</li>
+        <li>가입·이메일 없이 3초 자동 분석</li>
+        <li>상담·진단 무료, 영업 연락 없음</li>
+      </ul>
+      <div class="cg-btns">
+        <a class="cg-btn cg-btn--primary" href="https://ciclo.kr/check/">3초 자동 진단 <span>→</span></a>
+        <a class="cg-btn cg-btn--ghost" href="https://open.kakao.com/o/s8oziiEi" rel="noopener">카카오톡으로 상담 <span>평일 10:00–19:00</span></a>
+      </div>
+      <div class="cg-cta-foot">
+        <b>실제 사례</b> · 2026년 11월 6일, 씨클로가 만든 치과 홈페이지가 “등촌동 매복 사랑니 빼는 치과 어디가 좋아?”라는 질문에서 챗GPT 추천 1번으로 인용됐습니다(병원명 가림). 그 사이트의 결과이며, 다른 사이트에 같은 결과를 약속하지 않습니다. 순위와 AI 노출은 매일 바뀝니다.
+      </div>
+    </div>
+
+    <div class="cg-proof">
+      <div class="cg-proof-n">1번<small>2026.11.06 사례</small></div>
+      <p>무엇을 바꿨길래 인용됐는지, 같은 기준으로 진단합니다. 진단 결과는 점수와 함께 <strong>고칠 순서</strong>로 드리고, 새로 만들지 고쳐 쓸지는 그다음에 정합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="cg-faq" id="faq">
+  <div class="cg-shell">
+    <div class="cg-kicker">FAQ</div>
+    <h2 class="cg-h2">자주 묻는 질문</h2>
+
+    <div class="cg-faq-list">
+      <details open>
+        <summary>등록에 돈을 내야 하나요?</summary>
+        <div class="cg-faq-a"><p>Business Hub의 청구와 프로필 관리에는 2026년 11월 기준 별도 비용 안내가 없습니다. 요금이 붙는 것은 상품 피드·광고처럼 별도 상품입니다. 챗GPT 광고는 답변과 분리돼 ‘광고’로 표시됩니다.</p></div>
+      </details>
+      <details open>
+        <summary>돈을 내면 챗GPT가 우리 가게를 1번으로 추천해 주나요?</summary>
+        <div class="cg-faq-a"><p>아니요. OpenAI는 청구가 상위 노출이나 매출을 보장하지 않는다고 명시합니다. 챗GPT는 기업이 제공한 정보와 별개로 독립적으로 추천·비교합니다. “1번 보장”을 파는 곳은 근거를 물어보세요.</p></div>
+      </details>
+      <details>
+        <summary>Bing Places에만 등록하면 되나요?</summary>
+        <div class="cg-faq-a"><p>아닙니다. 챗GPT 검색은 자체 인덱스와 여러 외부 제공자를 함께 씁니다. 2026년 8월 분석에서는 자체 인덱스 결과 가운데 Bing 상위 20위에 함께 잡힌 것이 1.5%뿐이었고, Bing은 주로 Deep Research 쪽에서 확인됩니다. Bing·구글·네이버 정보는 <strong>일치</strong>시키는 용도이고, 인용의 핵심은 내 사이트가 읽히는지입니다.</p></div>
+      </details>
+      <details>
+        <summary>쇼핑 등록(chatgpt.com/merchants)과는 무엇이 다른가요?</summary>
+        <div class="cg-faq-a"><p>다릅니다. Merchants는 상품 피드를 올리는 쇼핑 프로그램이고, 2026년 11월 기준 쇼핑은 미국에서 운영됩니다. 치과·학원·법무처럼 서비스를 파는 곳은 상품 피드 대상이 아니고, Business Hub와 홈페이지 쪽이 맞습니다.</p></div>
+      </details>
+      <details>
+        <summary>Business Agent는 만들 수 있나요?</summary>
+        <div class="cg-faq-a"><p>2026년 11월 기준으로는 미국의 전자상거래·온라인 서비스 기업이 중심입니다. 병·의원은 대상이 아닙니다(2026년 11월 기준). 해외에서 시도했다가 인증 단계에서 미국 EIN·주소를 요구받은 사례도 있어, 지금은 기다리는 쪽이 낫습니다.</p></div>
+      </details>
+      <details>
+        <summary>치과인데 의료광고법에 걸리지 않을까요?</summary>
+        <div class="cg-faq-a"><p>효과 보장, 치료 전후 사진, 환자 후기, “최고·유일” 같은 표현은 넣지 않습니다. 의료법 제56조 기준으로 문장을 점검하고, 구조화 데이터에도 확인된 사실만 적습니다. 씨클로는 병원 홈페이지 문장을 이 기준으로 먼저 검토합니다.</p></div>
+      </details>
+      <details>
+        <summary>얼마나 걸리나요?</summary>
+        <div class="cg-faq-a"><p>robots.txt 수정은 OpenAI 문서 기준 약 24시간 안에 반영됩니다. 새 페이지가 색인되고 답변에 인용되기까지는 보통 주 단위입니다. 답변 자체가 매번 달라지므로, 2주 간격으로 같은 질문을 기록해 추세를 보세요.</p></div>
+      </details>
+      <details>
+        <summary>llms.txt를 만들면 유리한가요?</summary>
+        <div class="cg-faq-a"><p>2026년 11월 현재 OpenAI와 네이버 어느 공식 문서에도 llms.txt가 노출에 영향을 준다는 내용이 없습니다. 먼저 할 일은 robots 허용, 정보 일치, 질문형 콘텐츠, 구조화 데이터입니다.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 출처 -->
+<section class="cg-src">
+  <div class="cg-shell">
+    <div class="cg-src-box">
+      <h2>확인한 자료 · 2026.11.29</h2>
+      <ol>
+        <li>OpenAI, <a href="https://openai.com/index/introducing-businesses-chatgpt/" rel="noopener">Introducing Businesses in ChatGPT</a> <span class="d">(2026-11-10, 11-19 업데이트)</span></li>
+        <li>OpenAI 고객센터, <a href="https://help.openai.com/en/articles/20001635" rel="noopener">Setting up your business on ChatGPT</a> <span class="d">(청구 방법·지역 제한·Persona)</span></li>
+        <li>OpenAI 개발자 문서, <a href="https://developers.openai.com/api/docs/bots" rel="noopener">Overview of OpenAI Crawlers</a> <span class="d">(OAI-SearchBot·GPTBot·ChatGPT-User)</span></li>
+        <li>OpenAI, <a href="https://openai.com/business/businesses-in-chatgpt/" rel="noopener">Businesses in ChatGPT</a> · <a href="https://chatgpt.com/merchants/" rel="noopener">Merchants</a> <span class="d">(상품 피드·미국 쇼핑)</span></li>
+        <li>Cloudflare, <a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/" rel="noopener">AI Crawler and Agent access policies</a> <span class="d">(Search·Agent·Training)</span></li>
+        <li>Search Engine Land, <a href="https://searchengineland.com/chatgpt-retrieval-stack-index-cache-pages-485036" rel="noopener">Inside ChatGPT’s retrieval stack</a> <span class="d">(2026-08-17, 자체 인덱스·스니펫)</span></li>
+        <li>네이버 검색 고객센터, <a href="https://help.naver.com/service/5626/contents/24119?osType=COMMONOS" rel="noopener">AI 브리핑 소개</a> · 네이버 서치어드바이저 가이드</li>
+        <li>schema.org, <a href="https://schema.org/Dentist" rel="noopener">Dentist</a> <span class="d">(LocalBusiness 하위 유형)</span></li>
+        <li>데이터넷, <a href="https://www.datanet.co.kr/news/articleView.html?idxno=300068" rel="noopener">오픈AI, 기업 정보 직접 관리 ‘비즈니스 인 챗GPT’ 출시</a> <span class="d">(2026-11-11, 한국 포함)</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="cg-foot">
+  <div class="cg-shell cg-foot-in">
+    <div>
+      <b>씨클로</b> · 검색엔진과 AI가 읽는 홈페이지를 만듭니다.<br>
+      kajam0623@naver.com · 010-8017-2001 · 평일 10:00–19:00
+    </div>
+    <div>
+      <a href="https://ciclo.kr/check/">무료 진단</a> · <a href="https://ciclo.kr/contact/">상담</a> · <a href="https://ciclo.kr/">ciclo.kr</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
