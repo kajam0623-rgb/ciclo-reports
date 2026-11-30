@@ -201,7 +201,15 @@
     var moneyLine = moneyMonths.length
       ? '돈은 ' + listMonths(moneyMonths) + '에 붙습니다.'
       : '돈이 크게 부는 달은 올해 없습니다. 들어오는 달에 지키는 쪽으로 잡으세요.';
-    if (spend) moneyLine += ' ' + spend.m + '월에는 ' + (spend.chung ? '부딪히니' : '돈이 새니') + ' 큰 결제와 계약을 그 앞뒤로 옮기세요.';
+    if (spend) {
+      // 옮길 달은 지킬 달(정비)이 아닌 가까운 달로 고른다
+      var cand = [spend.m + 1, spend.m - 1, spend.m + 2, spend.m - 2]
+        .filter(function (m) { return m >= 1 && m <= 12 && quiets.indexOf(m) < 0; });
+      var near = cand.sort(function (a, b) { return Math.abs(a - spend.m) - Math.abs(b - spend.m); })
+        .slice(0, 2).sort(function (a, b) { return a - b; }).map(function (m) { return m + '월'; });
+      moneyLine += ' ' + spend.m + '월에는 ' + (spend.chung ? '부딪히니' : '돈이 새니')
+        + ' 큰 결제와 계약은 ' + (near.length ? near.join('이나 ') + '로' : '그 달을 피해') + ' 옮기세요.';
+    }
 
     var workLine = workMonths.length
       ? '일은 ' + listMonths(workMonths) + '에 몰립니다.'
